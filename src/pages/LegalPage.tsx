@@ -33,7 +33,8 @@ export function LegalPage({ type }: { type: "privacy" | "cookie" }) {
               <h2>Titolare del trattamento</h2>
               <p>
                 Il titolare del trattamento è <strong>{siteConfig.legal.companyName}</strong>, con sede in{" "}
-                {siteConfig.legal.registeredOffice}, P.IVA {siteConfig.legal.vatNumber}. Per richieste relative
+                {siteConfig.legal.registeredOffice}, P.IVA {siteConfig.legal.vatNumber}, REA {siteConfig.legal.rea},
+                capitale sociale {siteConfig.legal.shareCapital}. Per richieste relative
                 alla protezione dei dati è possibile scrivere alla PEC{" "}
                 <a href={`mailto:${siteConfig.legal.pec}`}>{siteConfig.legal.pec}</a>.
               </p>
@@ -143,7 +144,7 @@ export function LegalPage({ type }: { type: "privacy" | "cookie" }) {
               <h2>Titolare</h2>
               <p>
                 <strong>{siteConfig.legal.companyName}</strong>, {siteConfig.legal.registeredOffice}, P.IVA{" "}
-                {siteConfig.legal.vatNumber}. PEC:{" "}
+                {siteConfig.legal.vatNumber}, REA {siteConfig.legal.rea}, capitale sociale {siteConfig.legal.shareCapital}. PEC:{" "}
                 <a href={`mailto:${siteConfig.legal.pec}`}>{siteConfig.legal.pec}</a>.
               </p>
 
