@@ -29,7 +29,7 @@ export function WhatsAppButton({ message, label = "WhatsApp", fixed = false }: {
       rel="noreferrer"
     >
       <MessageCircle aria-hidden="true" />
-      <span>{label}</span>
+      <span>{label}<span className="sr-only"> (si apre in una nuova scheda)</span></span>
     </a>
   );
 }

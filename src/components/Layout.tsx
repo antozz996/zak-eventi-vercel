@@ -11,6 +11,7 @@ import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { initializeClarity } from "../lib/microsoftClarity";
+import { rememberCampaignSource } from "../utils/whatsapp";
 
 const hashEvents = ["popstate", "hashchange", "pushState", "replaceState"];
 const eventCategoryPattern = /^\/(diciottesimi|compleanni|comunioni|battesimi|cerimonie|feste-private|lauree|eventi-personalizzati)$/;
@@ -34,6 +35,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     initializeClarity();
+    rememberCampaignSource(window.location.search);
   }, []);
 
   useEffect(() => {

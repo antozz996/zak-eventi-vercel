@@ -66,6 +66,12 @@ export function trackMetaPage(path: string) {
     );
   }
 }
+/** Richiesta compilata dal modulo contatti: è il lead vero, distinto dal semplice clic su WhatsApp. */
+export function trackMetaLead(eventType: string) {
+  if (!hasMarketingConsent()) return;
+  initMetaPixel();
+  window.fbq?.("track", "Lead", { content_name: eventType, content_category: "richiesta_disponibilita" }, { eventID: createEventId("Lead") });
+}
 export function trackMetaContact(method: "whatsapp" | "form_whatsapp" | "phone") {
   if (!hasMarketingConsent()) return;
   initMetaPixel();

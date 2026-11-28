@@ -2536,3 +2536,76 @@ body.menu-open .cookie-banner, body.lightbox-open .cookie-banner { display: none
   font-size: 0.875rem;
   opacity: 0.8;
 }
+
+/* Checksito 2026-11: correzioni visive desktop, accessibilità, aree di tocco */
+
+/* Card eventi: la foto riempie tutta la card (aspect-ratio 2/3 + altezza fissa la restringeva a 320px) */
+.event-card > .event-photo { width: 100%; aspect-ratio: auto; }
+
+/* Hero: zoom più leggero per non ingrandire la foto oltre la sua risoluzione */
+@keyframes hero-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
+/* Link affiancati nei blocchi editoriali: spaziati invece che attaccati */
+.editorial-block__content > .text-link { margin: 0.5rem 1.75rem 0 0; }
+
+/* Griglia servizi: l'ultima card occupa lo spazio vuoto della riga */
+@media (min-width: 960px) {
+  .service-grid > :last-child:nth-child(4n + 3) { grid-column: span 2; }
+  .service-grid > :last-child:nth-child(4n + 2) { grid-column: span 3; }
+}
+@media (min-width: 560px) and (max-width: 959px) {
+  .service-grid > :last-child:nth-child(odd) { grid-column: span 2; }
+}
+
+/* Passaggi dell'esperienza: titoli proporzionati alle 5 colonne */
+@media (min-width: 1100px) {
+  .experience-timeline li { min-height: 0; padding-right: 1.75rem; padding-bottom: 0; }
+  .experience-timeline h3 { font-size: clamp(1.6rem, 2.1vw, 2.4rem); line-height: 1.1; }
+}
+
+/* Pulsante WhatsApp fisso: icona tonda anche su desktop, non copre i contenuti */
+@media (min-width: 960px) {
+  .whatsapp-button--fixed { width: 3.5rem; height: 3.5rem; padding-inline: 0; gap: 0; border-radius: 50%; }
+  .scroll-cue { right: calc(var(--gutter) + 5rem); }
+  .whatsapp-button--fixed span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+
+/* Form: focus ben visibile e bordo dei campi con contrasto >= 3:1 */
+.form-field input, .form-field select, .form-field textarea { border-bottom-color: rgb(20 41 58 / 70%); }
+.form-field input:focus-visible, .form-field select:focus-visible, .form-field textarea:focus-visible {
+  outline: 2px solid var(--zak-midnight);
+  outline-offset: 3px;
+}
+
+/* Oro più scuro sugli sfondi chiari per stelle e virgolette (contrasto >= 3:1) */
+.section--ivory .rating-stars, .section--stone .rating-stars,
+.section--ivory .testimonial-card svg, .section--stone .testimonial-card svg { color: #8a6a28; }
+
+/* Testi di servizio: minimo 13-14px */
+.eyebrow, .hero__kicker, .event-card a, .event-card__content > p, .text-link, .inline-links a { font-size: 0.8125rem; }
+.gallery-item__caption { font-size: 0.875rem; }
+
+/* Aree di tocco di almeno 44px */
+.event-card a, .text-link, .inline-links a, .site-footer nav a, .site-footer__bottom a, .footer-contacts a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.site-footer nav { gap: 0.25rem; }
+
+/* Testo solo per lettori di schermo */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Pagina 404: etichetta leggibile e scorciatoie verso le pagine principali */
+.not-found .eyebrow { color: var(--zak-gold); }
+.not-found p:not(.eyebrow) { max-width: 40rem; color: rgb(244 240 232 / 82%); }
+.not-found .inline-links { margin: 1rem 0 2.5rem; }
+.not-found .inline-links a { color: var(--zak-ivory); }

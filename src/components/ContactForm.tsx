@@ -1,11 +1,11 @@
-import { trackGoogleAnalyticsContact } from "../lib/googleAnalytics";
-import { trackMetaContact } from "../lib/metaPixel";
+import { trackGoogleAnalyticsContact, trackGoogleAnalyticsEvent } from "../lib/googleAnalytics";
+import { trackMetaContact, trackMetaLead } from "../lib/metaPixel";
 import { MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { Link } from "../lib/router";
 import { validateContact } from "../utils/contactValidation";
-import { eventTypes } from "../data/siteConfig";
-import { getContactWhatsAppMessage, getWhatsAppLink } from "../utils/whatsapp";
+import { eventTypes, siteConfig } from "../data/siteConfig";
+import { getCampaignSource, getContactWhatsAppMessage, getWhatsAppLink } from "../utils/whatsapp";
 
 type FormErrors = Partial<Record<string, string>>;
 
@@ -41,6 +41,7 @@ export function ContactForm() {
       eventDate,
       guests: String(data.get("guests") ?? "").trim(),
       message: String(data.get("message") ?? "").trim(),
+      source: getCampaignSource(),
     });
     const whatsappLink = getWhatsAppLink(whatsappMessage);
 
@@ -50,7 +51,11 @@ export function ContactForm() {
     }
 
     trackGoogleAnalyticsContact("form_whatsapp", "contact_form");
+    // Lead vero: da segnare come evento chiave in GA4 (Amministrazione > Eventi).
+    trackGoogleAnalyticsEvent("generate_lead", { method: "form_whatsapp", event_type: eventSlug || "non_indicato" });
     trackMetaContact("form_whatsapp");
+    trackMetaLead(eventSlug || "non_indicato");
+    setNotice("Richiesta pronta: conferma l’invio su WhatsApp. Ti rispondiamo negli orari di apertura.");
     window.location.assign(whatsappLink);
   };
 
@@ -101,6 +106,7 @@ export function ContactForm() {
         <MessageCircle aria-hidden="true" size={18} />
         Continua su WhatsApp
       </button>
+      <p className="form-caption form-caption--promise">Ti rispondiamo negli orari di apertura: {siteConfig.contact.openingHours.toLowerCase()}.</p>
       {notice && <p className="form-notice" role="status">{notice}</p>}
       <p className="form-caption">
         * Campi obbligatori. Il modulo apre WhatsApp con i dati precompilati: il messaggio viene inviato soltanto quando confermi dentro WhatsApp.

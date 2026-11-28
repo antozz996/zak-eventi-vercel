@@ -27,10 +27,13 @@ export function HeroVideo() {
       <div className="hero__overlay" />
       <div className="container hero__content">
         <h1 id="hero-title">
-          <span className="hero__kicker">Location per eventi ad Arzano</span>{" "}
+          <span className="hero__kicker">Sala per feste ad Arzano · Napoli Nord</span>{" "}
           Ogni evento merita il suo ingresso.
         </h1>
-        <p className="hero__lead">ZAK crea, organizza e mette in scena il tuo momento speciale.</p>
+        <p className="hero__lead">
+          La sala tutta per te, un evento alla volta: diciottesimi, compleanni e cerimonie fino a 150 ospiti.
+          Cucina, allestimenti e intrattenimento su misura.
+        </p>
         <div className="button-group">
           <Link className="button button--gold" to="/contatti">
             Chiedi disponibilità

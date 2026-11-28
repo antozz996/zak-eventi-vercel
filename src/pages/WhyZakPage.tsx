@@ -159,7 +159,7 @@ export function WhyZakPage() {
           <h2>Le recensioni non vengono riscritte per farci sembrare perfetti.</h2>
           <p>
             Usiamo i feedback per capire quali aspetti i clienti apprezzano di più e quali aree meritano attenzione.
-            Quando mostriamo un testo attribuito a Google o Facebook, la fonte deve essere verificabile.
+            Ogni testo che riportiamo da Google o Facebook lo trovi anche lì, con il nome di chi l’ha scritto.
           </p>
 
           <h3>Perché questa pagina esiste?</h3>
