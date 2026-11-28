@@ -160,7 +160,7 @@ export function GalleryGrid({ limit }: { limit?: number }) {
             className={`gallery-item gallery-item--${item.aspect}`}
             key={item.id}
             onClick={() => setSelection({ index, filter: activeFilter })}
-            aria-label={`Apri ${item.title}`}
+            aria-label={`${item.title}, apri anteprima`}
           >
             {item.src ? (
               <img src={item.src} {...imageProps(item.src)} sizes="(max-width: 559px) 100vw, (max-width: 959px) 85vw, 66vw" alt={item.alt} loading="lazy" decoding="async" />

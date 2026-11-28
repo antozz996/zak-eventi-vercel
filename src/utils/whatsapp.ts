@@ -10,7 +10,33 @@ export type ContactWhatsAppData = {
   eventDate?: string;
   guests?: string;
   message?: string;
+  /** Provenienza della visita (es. "instagram / social"), per sapere da dove arriva la richiesta. */
+  source?: string;
 };
+
+const CAMPAIGN_KEY = "zak-campaign-source";
+
+/** Salva per la sessione utm_source/utm_medium/utm_campaign della pagina d'ingresso. */
+export function rememberCampaignSource(search: string) {
+  const params = new URLSearchParams(search);
+  const parts = ["utm_source", "utm_medium", "utm_campaign"]
+    .map((key) => params.get(key)?.trim().slice(0, 40) ?? "")
+    .filter(Boolean);
+  if (!parts.length) return;
+  try {
+    window.sessionStorage.setItem(CAMPAIGN_KEY, parts.join(" / "));
+  } catch {
+    // Senza sessionStorage la provenienza semplicemente non viene indicata.
+  }
+}
+
+export function getCampaignSource(): string {
+  try {
+    return window.sessionStorage.getItem(CAMPAIGN_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
 
 export function getWhatsAppLink(message = defaultMessage): string | null {
   const number = siteConfig.contact.whatsapp.replace(/\D/g, "");
@@ -33,6 +59,7 @@ export function getContactWhatsAppMessage(data: ContactWhatsAppData): string {
     data.eventDate ? `Data indicativa: ${data.eventDate}` : "",
     data.guests ? `Numero indicativo di invitati: ${data.guests}` : "",
     data.message ? `Messaggio: ${data.message}` : "",
+    data.source ? `(Rif. sito: ${data.source})` : "",
   ];
 
   return lines.filter((line, index) => line || index === 1).join("\n");

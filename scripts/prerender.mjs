@@ -4,7 +4,10 @@ import { dirname } from "node:path";
 
 const server = await createServer({ server: { middlewareMode: true }, appType: "custom" });
 try {
-  const { render, getPageImage, getPageSeo, getPageSocialImage, getRouteFile, getStructuredData, pageRoutes, siteConfig, socialImageSize } = await server.ssrLoadModule("/src/entry-server.tsx");
+  const { render, getPageImage, getPageSeo, getPageSocialImage, getRouteFile, getStructuredData, imageProps, pageRoutes, siteConfig, socialImageSize } = await server.ssrLoadModule("/src/entry-server.tsx");
+  // La foto dell'hero è l'elemento LCP della home: la precarichiamo con lo stesso srcset dell'<img>.
+  const heroSrcSet = imageProps(siteConfig.heroPoster).srcSet ?? siteConfig.heroPoster;
+  const heroPreload = `<link rel="preload" as="image" href="${siteConfig.heroPoster}" imagesrcset="${heroSrcSet}" imagesizes="100vw" fetchpriority="high" />`;
   const template = await readFile("dist/index.html", "utf8");
   // Ogni pagina ha un chunk JS proprio: lo dichiariamo nell'HTML così il browser
   // lo scarica in parallelo al bundle principale invece che dopo.
@@ -45,6 +48,7 @@ try {
       <meta name="twitter:title" content="${escape(meta.title)}" />
       <meta name="twitter:description" content="${escape(meta.description)}" />
       <meta name="twitter:image" content="${image}" />
+      ${path === "/" ? heroPreload : ""}
       ${preloadTags(path)}
       <script id="site-schema" type="application/ld+json">${JSON.stringify(getStructuredData(path, meta.title)).replace(/</g, "\\u003c")}</script>`;
     const output = path === "/" ? "dist/index.html" : path === "/404" ? "dist/404.html" : `dist${path}/index.html`;

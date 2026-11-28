@@ -101,8 +101,8 @@ export const eventTypes: EventType[] = [
   },
   {
     slug: "battesimi",
-    media: "/images/events/xtgb6585.webp",
-    mediaAlt: "Famiglia durante una cerimonia con torta e allestimento a ZAK Eventi",
+    media: "/images/events/xtgb6517.webp",
+    mediaAlt: "Sala ZAK Eventi apparecchiata per un ricevimento di famiglia",
     title: "Battesimi",
     description: "Un ricevimento di famiglia da costruire intorno all'occasione e alle persone che la vivono.",
     moment: "Famiglia, accoglienza e convivialità.",

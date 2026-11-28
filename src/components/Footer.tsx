@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { Facebook, Instagram, Mail, MapPin, Phone, Star } from "lucide-react";
 import { navigation, siteConfig } from "../data/siteConfig";
 import { Link } from "../lib/router";
 import { Brand } from "./Brand";
@@ -30,16 +30,22 @@ export function Footer() {
               <a href={siteConfig.contact.phoneHref}>{siteConfig.contact.phone}</a>
             </li>
             {siteConfig.contact.email && <li><Mail aria-hidden="true" /><a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a></li>}
+            <li>
+              <Star aria-hidden="true" />
+              <a href={`https://search.google.com/local/writereview?placeid=${siteConfig.googleReviews.placeId}`} target="_blank" rel="noreferrer">
+                Lascia una recensione su Google<span className="sr-only"> (si apre in una nuova scheda)</span>
+              </a>
+            </li>
           </ul>
         </div>
         {(siteConfig.social.instagram || siteConfig.social.facebook) && <div>
           <h2>Seguici</h2>
           <div className="social-links">
             {siteConfig.social.instagram && (
-              <a href={siteConfig.social.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram /></a>
+              <a href={siteConfig.social.instagram} target="_blank" rel="noreferrer" aria-label="Instagram (si apre in una nuova scheda)"><Instagram /></a>
             )}
             {siteConfig.social.facebook && (
-              <a href={siteConfig.social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook /></a>
+              <a href={siteConfig.social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook (si apre in una nuova scheda)"><Facebook /></a>
             )}
           </div>
         </div>}

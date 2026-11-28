@@ -95,9 +95,9 @@ export function DiciottesimiPage() {
             <strong>Inclusioni ed extra, senza sorprese</strong>
             <p>
               Nei nostri pacchetti per diciottesimi sono previsti DJ, speaker,
-              fotografo e allestimenti. Bartender, performer e ballerini sono extra a pagamento;
-              l’eventuale ingresso scenografico riguarda il momento del festeggiato durante la serata,
-              non l’ingresso esterno della struttura. Ogni dettaglio viene specificato in consulenza.
+              fotografo e allestimenti. Bartender, performer e ballerini sono extra a pagamento.
+              L’ingresso scenografico è il momento in cui il festeggiato entra in sala durante la serata.
+              Ogni voce te la scriviamo nel preventivo, così sai prima cosa è compreso.
             </p>
           </aside>
         </div>
@@ -115,8 +115,8 @@ export function DiciottesimiPage() {
               <span className="event-detail__number">02</span>
               <h2>Una festa reale, non una pagina generica.</h2>
               <p>
-                Le immagini presenti sul sito arrivano da eventi vissuti a ZAK: ingressi, allestimenti,
-                brindisi, torta e sala in festa. Puoi usarle per capire l'atmosfera prima di prenotare una visita.
+                Tutto quello che vedi nelle foto è stato fatto qui, nelle feste dei nostri clienti: ingressi,
+                allestimenti, brindisi, torta e sala in festa. Guardale per capire l'atmosfera, poi vieni a visitare la sala.
               </p>
               <div className="inline-links">
                 <Link to="/gallery?filtro=Diciottesimi">Esplora i diciottesimi</Link>

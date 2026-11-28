@@ -1,5 +1,8 @@
 .zak-consent{position:fixed;z-index:1200;bottom:1rem;left:1rem;right:1rem;max-width:590px;padding:1.4rem;background:var(--zak-ivory,#f4f0e8);color:var(--ink,#182029);border:1px solid #b5a17d;box-shadow:0 14px 60px #0005;font-size:.9rem}.zak-consent p{margin:.5rem 0 1rem;line-height:1.55}.zak-consent p a{text-decoration:underline}.zak-consent__actions{display:flex;flex-wrap:wrap;gap:.65rem}@media(max-width:480px){.zak-consent{bottom:0;left:0;right:0;max-height:85vh;overflow:auto;padding:1rem}.zak-consent__actions .button{flex:1}}
 body.menu-open .zak-consent,body.lightbox-open .zak-consent{visibility:hidden;}
+.zak-consent__close{position:absolute;top:.35rem;right:.35rem;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+.zak-consent__close:hover{color:var(--zak-red,#8b1e2d)}
+.zak-consent p{padding-right:2rem}
 
 /* Mobile: barra compatta, così titolo e pulsante dell'hero restano visibili al primo accesso. */
 @media(max-width:480px){

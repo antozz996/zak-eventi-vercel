@@ -26,7 +26,7 @@ type GoogleReviewsApiResponse = GoogleReviewsResponse | { configured: false };
 
 function Stars({ rating }: { rating: number }) {
   return (
-    <span className="rating-stars" aria-label={`${rating} stelle su 5`}>
+    <span className="rating-stars" role="img" aria-label={`${rating.toLocaleString("it-IT")} stelle su 5`}>
       {Array.from({ length: 5 }, (_, index) => (
         <Star
           key={index}

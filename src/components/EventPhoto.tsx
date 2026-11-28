@@ -6,10 +6,12 @@ type EventPhotoProps = {
   sizes?: string;
 };
 
-export function EventPhoto({ src, alt, aspect = "landscape", sizes = "(max-width: 779px) 100vw, 50vw" }: EventPhotoProps) {
+export function EventPhoto({ src, alt, aspect = "landscape", sizes }: EventPhotoProps) {
+  // Le foto "hero" occupano tutta la larghezza: con 50vw il browser scaricava la versione da 720px e la ingrandiva.
+  const resolvedSizes = sizes ?? (aspect === "hero" ? "100vw" : "(max-width: 779px) 100vw, 50vw");
   return (
     <figure className={`event-photo event-photo--${aspect}`}>
-      <img src={src} {...imageProps(src)} sizes={sizes} alt={alt} loading="lazy" decoding="async" />
+      <img src={src} {...imageProps(src)} sizes={resolvedSizes} alt={alt} loading="lazy" decoding="async" />
     </figure>
   );
 }

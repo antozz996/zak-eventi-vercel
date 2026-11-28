@@ -85,8 +85,8 @@ function EventSeoLanding(config: LandingConfig) {
           <aside className="confirmation-note">
             <strong>Una proposta costruita sull'evento</strong>
             <p>
-              Servizi, formula e disponibilità vengono confermati durante l'appuntamento. Il sito non presenta
-              come inclusi elementi che devono essere concordati con il team ZAK.
+              Servizi, formula e disponibilità li confermiamo insieme durante l'appuntamento: nel preventivo
+              trovi scritto cosa è compreso e cosa è extra, prima di decidere.
             </p>
           </aside>
         </div>

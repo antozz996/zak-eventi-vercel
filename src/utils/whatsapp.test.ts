@@ -45,5 +45,11 @@ describe("getContactWhatsAppMessage", () => {
     expect(message).not.toContain("Email:");
     expect(message).not.toContain("Tipologia di evento:");
     expect(message).not.toContain("Data indicativa:");
+    expect(message).not.toContain("Rif. sito");
+  });
+
+  it("aggiunge la provenienza della visita quando nota", () => {
+    const message = getContactWhatsAppMessage({ name: "Maria Rossi", phone: "353 319 8020", source: "instagram / social" });
+    expect(message).toContain("(Rif. sito: instagram / social)");
   });
 });
