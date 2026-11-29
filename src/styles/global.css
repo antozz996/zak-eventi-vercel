@@ -2616,3 +2616,41 @@ body.menu-open .cookie-banner, body.lightbox-open .cookie-banner { display: none
 @media (min-width: 960px) {
   .google-review-grid--static { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Tabella dei cookie nella Cookie Policy */
+.legal-table { margin: 1rem 0 1.5rem; overflow-x: auto; border: 1px solid var(--line-dark); }
+.legal-table table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.875rem; line-height: 1.45; }
+.legal-table th, .legal-table td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--line-dark); text-align: left; vertical-align: top; }
+.legal-table th { background: rgb(20 41 58 / 6%); font-weight: 700; }
+.legal-table code { font-size: 0.8125rem; overflow-wrap: anywhere; }
+.legal-table small { color: var(--muted); }
+.legal-table:focus-visible { outline: 2px solid var(--zak-midnight); outline-offset: 2px; }
+.legal-table th, .legal-table td { overflow-wrap: normal; word-break: normal; }
+.legal-table td:last-child, .legal-table th:last-child { white-space: nowrap; }
+.legal-table td:first-child { min-width: 11rem; }
+
+/* Breadcrumb visibile, sopra l'intestazione della pagina (sotto l'header fisso) */
+main { position: relative; }
+.breadcrumbs { position: absolute; z-index: 3; top: 5.4rem; right: 0; left: 0; color: rgb(244 240 232 / 80%); font-size: 0.8125rem; }
+.breadcrumbs ol { display: flex; margin: 0 auto; padding: 0; flex-wrap: nowrap; align-items: center; gap: 0.4rem; list-style: none; }
+.breadcrumbs li { display: inline-flex; min-width: 0; flex: 0 0 auto; align-items: center; gap: 0.4rem; }
+.breadcrumbs li:last-child { flex: 0 1 auto; }
+.breadcrumbs [aria-current="page"] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.breadcrumbs a { display: inline-flex; min-height: 44px; align-items: center; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(199 166 100 / 60%); }
+.breadcrumbs a:hover { color: var(--zak-gold); }
+.breadcrumbs [aria-current="page"] { color: var(--zak-ivory); }
+.breadcrumbs--dark { color: var(--muted); }
+.breadcrumbs--dark [aria-current="page"] { color: var(--ink); }
+@media (min-width: 960px) { .breadcrumbs { top: 6.4rem; } }
+
+/* Card evento cliccabile per intero */
+.event-card__overlay { position: absolute; z-index: 1; inset: 0; }
+.event-card__content { z-index: 2; pointer-events: none; }
+.event-card__content a { pointer-events: auto; }
+
+/* Altre occasioni in fondo alle pagine evento */
+.other-occasions { padding-block: clamp(2.5rem, 6vw, 4rem); border-top: 1px solid var(--line-dark); background: var(--zak-ivory); }
+.other-occasions h2 { margin-bottom: 1.25rem; font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 500; }
+.other-occasions ul { display: flex; margin: 0; padding: 0; flex-wrap: wrap; gap: 0.5rem 2rem; list-style: none; }
+.other-occasions a { display: inline-flex; min-height: 44px; align-items: center; gap: 0.45rem; border-bottom: 1px solid var(--zak-gold); color: var(--zak-midnight); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.other-occasions a:hover { color: var(--zak-red); }

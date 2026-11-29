@@ -7,7 +7,9 @@ import {
   trackGoogleAnalyticsEvent,
   trackGoogleAnalyticsPage,
 } from "../lib/googleAnalytics";
+import { Breadcrumbs } from "./Breadcrumbs";
 import { Footer } from "./Footer";
+import { OtherOccasions } from "./OtherOccasions";
 import { Header } from "./Header";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { initializeClarity } from "../lib/microsoftClarity";
@@ -156,7 +158,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <>
       <Header />
       <main id="main-content">
+        <Breadcrumbs path={location.pathname} />
         {children}
+        <OtherOccasions path={location.pathname} />
       </main>
       <Footer />
       <CookieBanner />

@@ -1,5 +1,30 @@
 import { eventFaqs } from "./faqs";
-import { pageMeta, siteConfig } from "./siteConfig";
+import { eventTypes, navigation, pageMeta, siteConfig } from "./siteConfig";
+
+export type BreadcrumbItem = { name: string; path: string };
+
+const eventLandingPaths = new Set(["/diciottesimi", "/compleanni", "/comunioni", "/battesimi", "/feste-private", "/lauree"]);
+const extraLabels: Record<string, string> = {
+  "/come-raggiungerci": "Come raggiungerci",
+  "/privacy-policy": "Privacy Policy",
+  "/cookie-policy": "Cookie Policy",
+};
+
+/** Percorso Home > (Guide | Eventi) > pagina: alimenta sia il breadcrumb visibile sia il BreadcrumbList. */
+export function getBreadcrumbTrail(path: string): BreadcrumbItem[] {
+  const normalized = path.replace(/\/$/, "") || "/";
+  if (normalized === "/") return [];
+  const label =
+    navigation.find((item) => item.href === normalized)?.label ??
+    eventTypes.find((item) => `/${item.slug}` === normalized)?.title ??
+    extraLabels[normalized] ??
+    getPageSeo(normalized).title.split(" | ")[0];
+  const trail: BreadcrumbItem[] = [{ name: "Home", path: "/" }];
+  if (normalized.startsWith("/guide/")) trail.push({ name: "Guide", path: "/guide" });
+  else if (eventLandingPaths.has(normalized)) trail.push({ name: "Eventi", path: "/eventi" });
+  trail.push({ name: label, path: normalized });
+  return trail;
+}
 
 export const pageRoutes = ["/", "/location", "/eventi", "/diciottesimi", "/comunioni", "/battesimi", "/compleanni", "/feste-private", "/lauree", "/servizi", "/perche-scegliere-zak", "/guide", "/guide/come-scegliere-sala-diciottesimo-napoli", "/guide/quanto-costa-diciottesimo-napoli", "/guide/buffet-o-cena-servita-diciottesimo", "/guide/checklist-diciottesimo", "/guide/come-organizzare-comunione-napoli", "/guide/quanto-prima-prenotare-sala-diciottesimo", "/guide/allestimento-diciottesimo-napoli", "/gallery", "/contatti", "/come-raggiungerci", "/privacy-policy", "/cookie-policy"];
 
@@ -168,16 +193,12 @@ export function getStructuredData(path: string, title: string) {
 
   const breadcrumbs = path === "/" ? [] : [{
     "@type": "BreadcrumbList",
-    itemListElement: path.startsWith("/guide/")
-      ? [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
-          { "@type": "ListItem", position: 2, name: "Guide", item: `${origin}/guide` },
-          { "@type": "ListItem", position: 3, name: title.split(" | ")[0], item: url },
-        ]
-      : [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
-          { "@type": "ListItem", position: 2, name: title.split(" | ")[0], item: url },
-        ],
+    itemListElement: getBreadcrumbTrail(path).map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: crumb.path === "/" ? `${origin}/` : `${origin}${crumb.path}`,
+    })),
   }];
 
   const article = path.startsWith("/guide/") ? [{
