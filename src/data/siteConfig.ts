@@ -443,6 +443,22 @@ export const pageMeta = {
     title: "Allestimento diciottesimo a Napoli: guida pratica | ZAK",
     description: "Come scegliere l'allestimento per un diciottesimo a Napoli: palette, zona torta, photo corner, numeri luminosi, balloon art, ingombri ed extra.",
   },
+  guideFesta50: {
+    title: "Come organizzare una festa per i 50 anni a Napoli | ZAK",
+    description: "Festa dei 50 anni a Napoli: cena o party, numero di invitati, musica, sorprese, torta e domande da fare alla sala prima di prenotare.",
+  },
+  guideBattesimo: {
+    title: "Come organizzare un battesimo a Napoli | Guida ZAK",
+    description: "Organizzare il ricevimento per un battesimo a Napoli: pranzo o cena, menu bambini, tempi della giornata, allestimento e cosa chiedere alla sala.",
+  },
+  guideLaurea: {
+    title: "Festa di laurea a Napoli: come organizzarla | ZAK",
+    description: "Festa di laurea a Napoli: quando farla, cena o festa, invitati tra amici e famiglia, brindisi, musica e cosa verificare con la location.",
+  },
+  guideInvitati: {
+    title: "Quanti invitati per la tua festa? Come fare i conti | ZAK",
+    description: "Come stimare gli invitati di una festa: lista, tasso di presenza, bambini, formula buffet o cena servita e spazio necessario in sala.",
+  },
   gallery: {
     title: "Foto della sala e delle feste ad Arzano | ZAK Eventi",
     description: "Guarda le foto reali della sala, degli allestimenti e delle feste di ZAK Eventi ad Arzano. Filtra ingressi, cerimonie, diciottesimi ed emozioni.",

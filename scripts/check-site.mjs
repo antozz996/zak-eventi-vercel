@@ -84,7 +84,7 @@ try {
   });
   assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "Unique canonical sitemap URLs");
   assert.deepEqual([...parsedSitemapUrls].sort(), expectedUrls, "Sitemap must include every and only indexable canonical page");
-  assert.equal(sitemapUrls.length, 23, "Expected 23 indexable sitemap URLs");
+  assert.equal(sitemapUrls.length, 27, "Expected 27 indexable sitemap URLs");
   assert.ok(!sitemap.includes("privacy-policy") && !sitemap.includes("cookie-policy"));
   assert.equal([...sitemap.matchAll(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)].length, sitemapUrls.length, "lastmod on every sitemap URL");
   const llms = await readFile("dist/llms.txt", "utf8");

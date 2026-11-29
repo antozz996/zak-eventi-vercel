@@ -100,6 +100,25 @@ export function DiciottesimiPage() {
               Ogni voce te la scriviamo nel preventivo, così sai prima cosa è compreso.
             </p>
           </aside>
+
+          <div className="legal-table inclusions-table" role="region" aria-label="Cosa è compreso nei pacchetti per diciottesimi" tabIndex={0}>
+            <table>
+              <caption>Pacchetti per diciottesimi: cosa è compreso e cosa si aggiunge</caption>
+              <thead>
+                <tr><th scope="col">Voce</th><th scope="col">Nel pacchetto</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Sala riservata alla tua festa</td><td>Compreso</td></tr>
+                <tr><td>DJ e speaker</td><td>Compreso</td></tr>
+                <tr><td>Fotografo</td><td>Compreso</td></tr>
+                <tr><td>Allestimento</td><td>Compreso</td></tr>
+                <tr><td>Proposta food &amp; beverage</td><td>Compresa, secondo la formula scelta</td></tr>
+                <tr><td>Torta</td><td>Compresa</td></tr>
+                <tr><td>Bartender e cocktail</td><td>Extra a pagamento</td></tr>
+                <tr><td>Performer e ballerini</td><td>Extra a pagamento</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 

@@ -126,6 +126,26 @@ export function GuidesPage() {
               </Link>
             </div>
           </article>
+
+          {[
+            { n: "08", eyebrow: "Compleanni", title: "Come organizzare una festa per i 50 anni a Napoli.", text: "Cena o party, invitati di età diverse, musica, torta e sorprese.", href: "/guide/festa-50-anni-napoli", img: "/images/events/xtgb9908.webp", alt: "Brindisi di gruppo durante una festa reale a ZAK Eventi" },
+            { n: "09", eyebrow: "Battesimi", title: "Come organizzare il ricevimento per un battesimo.", text: "Pranzo o cena, menu bambini e sequenza della giornata.", href: "/guide/come-organizzare-battesimo-napoli", img: "/images/events/xtgb6517.webp", alt: "Sala ZAK Eventi apparecchiata" },
+            { n: "10", eyebrow: "Lauree", title: "Festa di laurea: come organizzarla tra famiglia e amici.", text: "Quando farla, cena e festa nella stessa serata, i momenti che contano.", href: "/guide/festa-di-laurea-napoli", img: "/images/events/xtgb2618.webp", alt: "Ospiti in festa nella sala ZAK Eventi" },
+            { n: "11", eyebrow: "Organizzazione", title: "Quanti invitati per la tua festa? Come fare i conti.", text: "Lista per gruppi, conferme, bambini e spazio necessario in sala.", href: "/guide/quanti-invitati-festa-sala", img: "/images/events/xtgb2648.webp", alt: "Ospiti in cerchio durante una festa nella sala ZAK Eventi" },
+          ].map((guide, index) => (
+            <article className={`event-detail${index % 2 ? "" : " event-detail--reverse"}`} key={guide.href}>
+              <EventPhoto src={guide.img} alt={guide.alt} aspect="landscape" />
+              <div className="event-detail__content">
+                <span className="event-detail__number">{guide.n}</span>
+                <p className="eyebrow">{guide.eyebrow}</p>
+                <h2>{guide.title}</h2>
+                <p>{guide.text}</p>
+                <Link className="text-link" to={guide.href}>
+                  Leggi la guida <ArrowRight aria-hidden="true" size={17} />
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
