@@ -2609,3 +2609,10 @@ body.menu-open .cookie-banner, body.lightbox-open .cookie-banner { display: none
 .not-found p:not(.eyebrow) { max-width: 40rem; color: rgb(244 240 232 / 82%); }
 .not-found .inline-links { margin: 1rem 0 2.5rem; }
 .not-found .inline-links a { color: var(--zak-ivory); }
+
+/* Recensioni Google: iniziale dell'avatar visibile e, per gli estratti fissi, testo intero su griglia 2x2 */
+.google-review-card header .google-review-card__avatar { display: grid; color: var(--zak-ivory); font-size: 1.15rem; }
+.google-review-grid--static .google-review-card > p { display: block; min-height: 0; overflow: visible; -webkit-line-clamp: unset; }
+@media (min-width: 960px) {
+  .google-review-grid--static { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
