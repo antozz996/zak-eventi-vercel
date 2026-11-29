@@ -30,11 +30,11 @@ export const siteConfig = {
     phoneHref: "tel:+393533198020",
     email: "",
     address: "Via Napoli 270, 80022 Arzano NA",
-    openingHours: "Lunedì–sabato, 9:00–14:00 e 16:30–20:30 · domenica chiuso",
-    // Orari confermati il 28/11/2026: vanno tenuti uguali anche sulla scheda Google e nelle directory.
+    openingHours: "Lunedì–sabato, 9:00–14:00 e 16:30–20:30 · domenica 16:30–20:30",
+    // Orari confermati il 29/11/2026 (domenica solo pomeriggio): uguali alla scheda Google, da tenere allineati nelle directory.
     openingHoursSpecification: [
       { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "14:00" },
-      { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "16:30", closes: "20:30" },
+      { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "16:30", closes: "20:30" },
     ] as OpeningHours[],
     // Coordinate della scheda Google Maps di ZAK Eventi (rilevate il 12 novembre 2026).
     geo: { latitude: "40.9051734", longitude: "14.2659324" } as { latitude: string; longitude: string },

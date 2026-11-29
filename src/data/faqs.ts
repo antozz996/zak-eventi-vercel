@@ -15,7 +15,7 @@ export const eventFaqs: Record<string, Faq[]> = {
   "/come-raggiungerci": [
     { q: "Dove si trova l'ingresso di ZAK Eventi?", a: "In Via Napoli 270 ad Arzano (NA), al primo piano del centro commerciale." },
     { q: "C'è parcheggio per gli ospiti?", a: "Sì, la location dispone di parcheggio." },
-    { q: "Quando posso venire a vedere la sala?", a: "Siamo aperti dal lunedì al sabato, dalle 9:00 alle 14:00 e dalle 16:30 alle 20:30; la domenica siamo chiusi. Per una visita con il team conviene chiedere disponibilità dalla pagina contatti o su WhatsApp." },
+    { q: "Quando posso venire a vedere la sala?", a: "Siamo aperti dal lunedì al sabato, dalle 9:00 alle 14:00 e dalle 16:30 alle 20:30; la domenica solo il pomeriggio, dalle 16:30 alle 20:30. Per una visita con il team conviene chiedere disponibilità dalla pagina contatti o su WhatsApp." },
   ],
   "/diciottesimi": [
     { q: "Dove si trova ZAK Eventi?", a: "In Via Napoli 270, 80022 Arzano (NA), nell'area nord di Napoli." },
