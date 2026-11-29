@@ -2628,6 +2628,9 @@ body.menu-open .cookie-banner, body.lightbox-open .cookie-banner { display: none
 .legal-table th, .legal-table td { overflow-wrap: normal; word-break: normal; }
 .legal-table td:last-child, .legal-table th:last-child { white-space: nowrap; }
 .legal-table td:first-child { min-width: 11rem; }
+.legal-table caption { padding: 0.75rem; caption-side: top; font-weight: 700; text-align: left; }
+.inclusions-table { margin-top: 1.5rem; background: rgb(255 255 255 / 35%); }
+.inclusions-table table { min-width: 0; }
 
 /* Breadcrumb visibile, sopra l'intestazione della pagina (sotto l'header fisso) */
 main { position: relative; }

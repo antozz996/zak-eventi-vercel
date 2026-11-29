@@ -26,7 +26,7 @@ export function getBreadcrumbTrail(path: string): BreadcrumbItem[] {
   return trail;
 }
 
-export const pageRoutes = ["/", "/location", "/eventi", "/diciottesimi", "/comunioni", "/battesimi", "/compleanni", "/feste-private", "/lauree", "/cerimonie", "/servizi", "/perche-scegliere-zak", "/guide", "/guide/come-scegliere-sala-diciottesimo-napoli", "/guide/quanto-costa-diciottesimo-napoli", "/guide/buffet-o-cena-servita-diciottesimo", "/guide/checklist-diciottesimo", "/guide/come-organizzare-comunione-napoli", "/guide/quanto-prima-prenotare-sala-diciottesimo", "/guide/allestimento-diciottesimo-napoli", "/gallery", "/contatti", "/come-raggiungerci", "/privacy-policy", "/cookie-policy"];
+export const pageRoutes = ["/", "/location", "/eventi", "/diciottesimi", "/comunioni", "/battesimi", "/compleanni", "/feste-private", "/lauree", "/cerimonie", "/servizi", "/perche-scegliere-zak", "/guide", "/guide/come-scegliere-sala-diciottesimo-napoli", "/guide/quanto-costa-diciottesimo-napoli", "/guide/buffet-o-cena-servita-diciottesimo", "/guide/checklist-diciottesimo", "/guide/come-organizzare-comunione-napoli", "/guide/quanto-prima-prenotare-sala-diciottesimo", "/guide/allestimento-diciottesimo-napoli", "/guide/festa-50-anni-napoli", "/guide/come-organizzare-battesimo-napoli", "/guide/festa-di-laurea-napoli", "/guide/quanti-invitati-festa-sala", "/gallery", "/contatti", "/come-raggiungerci", "/privacy-policy", "/cookie-policy"];
 
 const pageImages: Record<string, string> = {
   "/": "/images/events/ingresso-abito-blu.webp",
@@ -55,6 +55,18 @@ const guideImages: Record<string, string> = {
   "/guide/come-organizzare-comunione-napoli": "/images/events/xtgb5080.webp",
   "/guide/quanto-prima-prenotare-sala-diciottesimo": "/images/events/xtgb2834.webp",
   "/guide/allestimento-diciottesimo-napoli": "/images/events/xtgb3529.webp",
+  "/guide/festa-50-anni-napoli": "/images/events/xtgb9908.webp",
+  "/guide/come-organizzare-battesimo-napoli": "/images/events/xtgb6517.webp",
+  "/guide/festa-di-laurea-napoli": "/images/events/xtgb2618.webp",
+  "/guide/quanti-invitati-festa-sala": "/images/events/xtgb2648.webp",
+};
+
+/** Guide pubblicate dopo il lancio: data e sezione per il markup Article. */
+const newGuides: Record<string, { date: string; section: string }> = {
+  "/guide/festa-50-anni-napoli": { date: "2026-11-29", section: "Compleanni" },
+  "/guide/come-organizzare-battesimo-napoli": { date: "2026-11-29", section: "Battesimi" },
+  "/guide/festa-di-laurea-napoli": { date: "2026-11-29", section: "Lauree" },
+  "/guide/quanti-invitati-festa-sala": { date: "2026-11-29", section: "Organizzazione" },
 };
 
 export function getPageImage(path: string) {
@@ -90,6 +102,10 @@ const routeMeta = {
   "/guide/come-organizzare-comunione-napoli": pageMeta.guideComunione,
   "/guide/quanto-prima-prenotare-sala-diciottesimo": pageMeta.guidePrenotazioneDiciottesimo,
   "/guide/allestimento-diciottesimo-napoli": pageMeta.guideAllestimentoDiciottesimo,
+  "/guide/festa-50-anni-napoli": pageMeta.guideFesta50,
+  "/guide/come-organizzare-battesimo-napoli": pageMeta.guideBattesimo,
+  "/guide/festa-di-laurea-napoli": pageMeta.guideLaurea,
+  "/guide/quanti-invitati-festa-sala": pageMeta.guideInvitati,
   "/gallery": pageMeta.gallery,
   "/contatti": pageMeta.contatti,
   "/come-raggiungerci": pageMeta.comeRaggiungerci,
@@ -210,15 +226,15 @@ export function getStructuredData(path: string, title: string) {
     mainEntityOfPage: { "@id": webpage["@id"] },
     author: { "@id": organization["@id"] },
     publisher: { "@id": organization["@id"] },
-    datePublished: "2026-10-07",
-    dateModified: [
+    datePublished: newGuides[path]?.date ?? "2026-10-07",
+    dateModified: newGuides[path]?.date ?? ([
       "/guide/come-scegliere-sala-diciottesimo-napoli",
       "/guide/buffet-o-cena-servita-diciottesimo",
       "/guide/come-organizzare-comunione-napoli",
       "/guide/quanto-prima-prenotare-sala-diciottesimo",
-    ].includes(path) ? "2026-10-08" : "2026-10-07",
+    ].includes(path) ? "2026-10-08" : "2026-10-07"),
     image: `${origin}${getPageImage(path)}`,
-    articleSection: path.includes("comunione") ? "Comunioni" : "Diciottesimi",
+    articleSection: newGuides[path]?.section ?? (path.includes("comunione") ? "Comunioni" : "Diciottesimi"),
     inLanguage: "it-IT",
   }] : [];
 
