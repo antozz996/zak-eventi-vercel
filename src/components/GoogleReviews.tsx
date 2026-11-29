@@ -1,6 +1,7 @@
 import { ExternalLink, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { siteConfig } from "../data/siteConfig";
+import { googleReviewExcerpts, googleReviewExcerptsUpdatedAt } from "../data/googleReviewExcerpts";
 
 type GoogleReview = {
   name: string;
@@ -126,9 +127,29 @@ export function GoogleReviews() {
           </p>
         </>
       ) : (
-        <p className="google-reviews__disclosure">
-          Consulta il profilo Google Maps per leggere le recensioni e la valutazione aggiornata.
-        </p>
+        <>
+          <div className="google-review-grid google-review-grid--static">
+            {googleReviewExcerpts.map((review) => (
+              <article className="google-review-card" key={review.author}>
+                <header>
+                  <span className="google-review-card__avatar" aria-hidden="true">
+                    {review.author.charAt(0)}
+                  </span>
+                  <div>
+                    <strong>{review.author}</strong>
+                    <span>{review.event} · {review.date}</span>
+                  </div>
+                </header>
+                <Stars rating={review.rating} />
+                <p>{review.excerpt}</p>
+              </article>
+            ))}
+          </div>
+          <p className="google-reviews__disclosure">
+            Estratti di recensioni pubblicate su Google Maps, rilevati il {googleReviewExcerptsUpdatedAt}: testi abbreviati
+            senza modificarne il senso. Le trovi tutte, complete, sulla scheda Google.
+          </p>
+        </>
       )}
     </div>
   );

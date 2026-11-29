@@ -46,8 +46,8 @@ export const siteConfig = {
   googleReviews: {
     // Valori letti dalla scheda Google Maps: mostrati finché non arrivano i dati live da Google Places.
     rating: 4.8,
-    reviewCount: 149,
-    updatedAt: "12 novembre 2026",
+    reviewCount: 160,
+    updatedAt: "29 novembre 2026",
     placeId: "ChIJFbZ-w5gHOxMR8ZoQF7QAYEA",
   },
   social: {
