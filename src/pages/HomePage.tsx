@@ -9,6 +9,7 @@ import { GalleryGrid } from "../components/Gallery";
 import { GoogleReviews } from "../components/GoogleReviews";
 import { HeroVideo } from "../components/HeroVideo";
 import { EventPhoto } from "../components/EventPhoto";
+import { ReasonsToChoose } from "../components/ReasonsToChoose";
 import { SectionHeading } from "../components/SectionHeading";
 import { Seo } from "../components/Seo";
 import { ServiceCard } from "../components/ServiceCard";
@@ -48,6 +49,16 @@ export function HomePage() {
           <div className="event-grid">
             {[...eventTypes].sort((a, b) => Number(b.slug === "compleanni") - Number(a.slug === "compleanni")).map((event) => <EventCard event={event} key={event.slug} />)}
           </div>
+        </div>
+      </section>
+
+      <section className="section section--stone">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Perché scegliere ZAK"
+            title="Quattro motivi concreti, non promesse."
+          />
+          <ReasonsToChoose headingLevel="h3" />
         </div>
       </section>
 

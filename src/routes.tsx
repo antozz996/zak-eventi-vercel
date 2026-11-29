@@ -35,6 +35,7 @@ export const routes = [
   { path: "/compleanni", ...page("src/pages/AdditionalEventLandingPages.tsx", () => import("./pages/AdditionalEventLandingPages").then((m) => m.CompleanniPage)) },
   { path: "/feste-private", ...page("src/pages/AdditionalEventLandingPages.tsx", () => import("./pages/AdditionalEventLandingPages").then((m) => m.FestePrivatePage)) },
   { path: "/lauree", ...page("src/pages/AdditionalEventLandingPages.tsx", () => import("./pages/AdditionalEventLandingPages").then((m) => m.LaureePage)) },
+  { path: "/cerimonie", ...page("src/pages/AdditionalEventLandingPages.tsx", () => import("./pages/AdditionalEventLandingPages").then((m) => m.CerimoniePage)) },
   { path: "/servizi", ...page("src/pages/ServicesPage.tsx", () => import("./pages/ServicesPage").then((m) => m.ServicesPage)) },
   { path: "/perche-scegliere-zak", ...page("src/pages/WhyZakPage.tsx", () => import("./pages/WhyZakPage").then((m) => m.WhyZakPage)) },
   { path: "/guide", ...page("src/pages/GuidePages.tsx", () => import("./pages/GuidePages").then((m) => m.GuidesPage)) },

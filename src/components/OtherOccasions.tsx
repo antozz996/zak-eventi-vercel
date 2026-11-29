@@ -6,6 +6,7 @@ const occasions = [
   { path: "/compleanni", label: "Sala per compleanni" },
   { path: "/comunioni", label: "Sala per comunioni" },
   { path: "/battesimi", label: "Sala per battesimi" },
+  { path: "/cerimonie", label: "Cerimonie e promesse" },
   { path: "/lauree", label: "Feste di laurea" },
   { path: "/feste-private", label: "Feste private" },
 ];

@@ -221,6 +221,36 @@ export function LaureePage() {
   });
 }
 
+export function CerimoniePage() {
+  return EventSeoLanding({
+    meta: pageMeta.cerimonie,
+    path: "/cerimonie",
+    eyebrow: "Cerimonie ad Arzano",
+    h1: "Promesse, matrimoni e ricevimenti di famiglia, nella sala tutta per voi.",
+    intro:
+      "ZAK Eventi, in Via Napoli 270 ad Arzano, ospita cerimonie a pranzo o a cena con la location riservata a un solo evento: fino a 150 ospiti, sala interna e terrazza esterna, allestimento costruito sulla vostra occasione.",
+    eventName: "una cerimonia",
+    galleryFilter: "Cerimonie",
+    image: "/images/events/xtgb5080.webp",
+    imageAlt: "Arco di palloncini e torta personalizzata durante un evento a ZAK Eventi",
+    image2: "/images/events/xtgb6517.webp",
+    imageAlt2: "Sala ZAK Eventi apparecchiata e pronta ad accogliere gli ospiti",
+    sectionTitle: "Un ricevimento elegante, senza condividere la sala con altri.",
+    sectionText:
+      "Per una promessa di matrimonio, un matrimonio o una festa di famiglia la location resta riservata ai vostri ospiti. Formula, menu, disposizione dei tavoli e allestimento li definiamo insieme durante il sopralluogo gratuito.",
+    steps: [
+      { title: "Raccontateci l'occasione", text: "Tipo di cerimonia, data, numero indicativo di invitati e se preferite pranzo o cena." },
+      { title: "Scegliamo la formula", text: "Servizio al tavolo o buffet, menu bambini, torta e momenti da inserire nella giornata." },
+      { title: "Progettiamo l'atmosfera", text: "Allestimento, disposizione degli spazi e uso della terrazza in base allo stile che avete in mente." },
+      { title: "Vi mandiamo il preventivo scritto", text: "Con inclusi ed extra indicati prima della conferma della data." },
+    ],
+    secondTitle: "Guardate la sala com'è davvero.",
+    secondText:
+      "Nella gallery trovate foto reali della sala e degli allestimenti: il modo più concreto per immaginare la vostra cerimonia prima di venire a vederla.",
+    faqTitle: "Cerimonie a ZAK Eventi",
+    faqs: eventFaqs["/cerimonie"],
+  });
+}
 
 export function BattesimiPage() {
   return EventSeoLanding({

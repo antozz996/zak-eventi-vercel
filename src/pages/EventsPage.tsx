@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "../lib/router";
 import { FinalCTA } from "../components/FinalCTA";
 import { EventPhoto } from "../components/EventPhoto";
+import { landingSlugs } from "../data/eventLandings";
 import { Seo } from "../components/Seo";
 import { eventTypes, pageMeta } from "../data/siteConfig";
 import { getEventWhatsAppMessage, getWhatsAppLink } from "../utils/whatsapp";
@@ -30,12 +31,7 @@ export function EventsPage() {
                   <p>{event.description}</p>
                   <p className="event-detail__moment">{event.moment}</p>
                   <div className="inline-links">
-                    {event.slug === "diciottesimi" && <Link to="/diciottesimi">Scopri la pagina dedicata</Link>}
-                    {event.slug === "comunioni" && <Link to="/comunioni">Scopri la pagina dedicata</Link>}
-                    {event.slug === "battesimi" && <Link to="/battesimi">Scopri la pagina dedicata</Link>}
-                    {event.slug === "compleanni" && <Link to="/compleanni">Scopri la pagina dedicata</Link>}
-                    {event.slug === "feste-private" && <Link to="/feste-private">Scopri la pagina dedicata</Link>}
-                    {event.slug === "lauree" && <Link to="/lauree">Scopri la pagina dedicata</Link>}
+                    {landingSlugs.has(event.slug) && <Link to={`/${event.slug}`}>Vai alla pagina {event.title.toLowerCase()}</Link>}
                     <Link to={`/gallery?filtro=${event.slug === "eventi-personalizzati" ? "Allestimenti" : event.title === "Diciottesimi" ? "Diciottesimi" : event.title === "Cerimonie" || event.title === "Comunioni" ? "Cerimonie" : "Emozioni"}`}>
                       Guarda i momenti <ArrowUpRight aria-hidden="true" size={17} />
                     </Link>

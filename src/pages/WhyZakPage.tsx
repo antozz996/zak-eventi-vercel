@@ -11,6 +11,7 @@ import { EventPhoto } from "../components/EventPhoto";
 import { FacebookReviews } from "../components/FacebookReviews";
 import { FinalCTA } from "../components/FinalCTA";
 import { GoogleReviews } from "../components/GoogleReviews";
+import { ReasonsToChoose } from "../components/ReasonsToChoose";
 import { SectionHeading } from "../components/SectionHeading";
 import { Seo } from "../components/Seo";
 import { pageMeta } from "../data/siteConfig";
@@ -89,6 +90,16 @@ export function WhyZakPage() {
             Le recensioni aiutano a capire cosa resta davvero dopo una festa: organizzazione, accoglienza,
             qualità del food, atmosfera, allestimento e la sensazione di essere seguiti.
           </p>
+        </div>
+      </section>
+
+      <section className="section section--stone">
+        <div className="container">
+          <SectionHeading
+            eyebrow="In breve"
+            title="Quattro motivi concreti per scegliere ZAK."
+          />
+          <ReasonsToChoose />
         </div>
       </section>
 
