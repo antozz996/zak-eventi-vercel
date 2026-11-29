@@ -3,6 +3,7 @@ import { Link } from "../lib/router";
 import type { EventType } from "../types/content";
 import { MediaPlaceholder } from "./MediaPlaceholder";
 import { EventPhoto } from "./EventPhoto";
+import { landingSlugs } from "../data/eventLandings";
 
 /** Inviti specifici al posto del generico "Scopri" (anchor text descrittivi). */
 const ctaLabels: Record<string, string> = {
@@ -17,20 +18,7 @@ const ctaLabels: Record<string, string> = {
 };
 
 export function EventCard({ event }: { event: EventType }) {
-  const destination =
-    event.slug === "diciottesimi"
-      ? "/diciottesimi"
-      : event.slug === "comunioni"
-        ? "/comunioni"
-        : event.slug === "battesimi"
-          ? "/battesimi"
-          : event.slug === "compleanni"
-          ? "/compleanni"
-          : event.slug === "feste-private"
-            ? "/feste-private"
-            : event.slug === "lauree"
-              ? "/lauree"
-              : `/eventi#${event.slug}`;
+  const destination = landingSlugs.has(event.slug) ? `/${event.slug}` : `/eventi#${event.slug}`;
   return (
     <article className="event-card">
       {event.media ? <EventPhoto src={event.media} alt={event.mediaAlt ?? event.title} aspect="portrait" sizes="(max-width: 559px) calc(100vw - 2.5rem), (max-width: 959px) calc((100vw - 3.5rem) / 2), 33vw" /> : <MediaPlaceholder label={`Foto ${event.title}`} aspect="portrait" />}

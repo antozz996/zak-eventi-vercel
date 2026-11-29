@@ -69,6 +69,13 @@ export const eventFaqs: Record<string, Faq[]> = {
     { q: "Posso organizzare cena e festa nello stesso evento?", a: "La formula desiderata può essere proposta al team e viene confermata durante l'appuntamento in base a disponibilità e servizi." },
     { q: "Come posso chiedere un preventivo?", a: "Scrivi su WhatsApp indicando data, numero indicativo di invitati e come immagini la serata." },
   ],
+  "/cerimonie": [
+    { q: "Che tipo di cerimonie ospitate?", a: "Promesse di matrimonio, matrimoni e ricevimenti di famiglia, oltre a comunioni e battesimi che hanno una pagina dedicata. Raccontaci l'occasione e verifichiamo insieme la formula." },
+    { q: "La cerimonia può essere a pranzo o a cena?", a: "Sì, organizziamo ricevimenti sia a pranzo sia a cena, secondo la disponibilità della data." },
+    { q: "Quanti invitati può accogliere la sala?", a: "La sala accoglie fino a 150 ospiti ed è riservata a un solo evento alla volta." },
+    { q: "Ci sono menu per i bambini?", a: "Sì, sono disponibili menu bambini personalizzabili; l'animazione si può aggiungere su richiesta." },
+    ...bookingFaqs,
+  ],
   "/battesimi": [
     { q: "Dove si trova ZAK Eventi?", a: "In Via Napoli 270, 80022 Arzano (NA), nell'area nord di Napoli." },
     { q: "Si può organizzare un battesimo a pranzo o a cena?", a: "La formula e l'orario desiderati vengono valutati durante l'appuntamento e confermati in base alla disponibilità." },

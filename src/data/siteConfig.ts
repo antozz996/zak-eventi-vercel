@@ -364,16 +364,16 @@ export const testimonials: Testimonial[] = [
 
 export const pageMeta = {
   home: {
-    title: "ZAK Eventi — Location per eventi ad Arzano",
-    description: "ZAK Eventi ad Arzano: sala in esclusiva per compleanni, diciottesimi e cerimonie, cucina curata e feste personalizzate. Prenota un sopralluogo gratuito.",
+    title: "ZAK Eventi | Sala feste e location per eventi ad Arzano",
+    description: "Sala feste ad Arzano (Napoli Nord) riservata a un solo evento: compleanni, diciottesimi e cerimonie fino a 150 ospiti, cucina curata. Sopralluogo gratuito.",
   },
   location: {
-    title: "Location per eventi e feste ad Arzano | ZAK Eventi",
-    description: "Scopri ZAK Eventi in Via Napoli 270 ad Arzano: sala, allestimenti e feste reali per diciottesimi, compleanni, comunioni, lauree ed eventi privati.",
+    title: "La sala: spazi, terrazza e 150 ospiti ad Arzano | ZAK Eventi",
+    description: "Com'è fatta la sala di ZAK Eventi in Via Napoli 270 ad Arzano: sala interna e terrazza, fino a 150 ospiti, parcheggio, allestimenti e foto reali.",
   },
   eventi: {
-    title: "Diciottesimi, compleanni e comunioni ad Arzano | ZAK Eventi",
-    description: "Organizza un diciottesimo, compleanno, comunione o festa privata ad Arzano. Esplora le occasioni e richiedi informazioni a ZAK Eventi.",
+    title: "Tutte le occasioni che festeggiamo | ZAK Eventi",
+    description: "Le feste che organizziamo nella sala di Arzano: diciottesimi, compleanni, comunioni, battesimi, cerimonie, lauree e feste private. Scegli la tua occasione.",
   },
   diciottesimi: {
     title: "Sala per diciottesimo ad Arzano e Napoli Nord | ZAK Eventi",
@@ -399,9 +399,13 @@ export const pageMeta = {
     title: "Festa di laurea ad Arzano e Napoli Nord | ZAK Eventi",
     description: "Cerchi una location per una festa di laurea ad Arzano? Scopri ZAK Eventi, guarda la sala e chiedi una proposta per cena, brindisi e festa.",
   },
+  cerimonie: {
+    title: "Sala per cerimonie e promesse ad Arzano | ZAK Eventi",
+    description: "Promesse, matrimoni e ricevimenti di famiglia ad Arzano: sala in esclusiva fino a 150 ospiti, pranzo o cena, allestimento su misura. Prenota un sopralluogo.",
+  },
   servizi: {
-    title: "Organizzazione eventi ad Arzano | Servizi ZAK Eventi",
-    description: "Scopri il percorso ZAK per organizzare un evento ad Arzano: progettazione, allestimento, intrattenimento, food & beverage e coordinamento da definire nella proposta.",
+    title: "Servizi per feste: cucina, DJ e allestimenti | ZAK Eventi",
+    description: "Cosa curiamo per la tua festa ad Arzano: cucina e buffet, DJ e speaker, fotografo, allestimenti, animazione e coordinamento, con inclusi ed extra nel preventivo.",
   },
   percheZak: {
     title: "Perché scegliere ZAK Eventi? Recensioni Google e Facebook",

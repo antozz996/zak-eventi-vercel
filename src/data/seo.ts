@@ -3,7 +3,7 @@ import { eventTypes, navigation, pageMeta, siteConfig } from "./siteConfig";
 
 export type BreadcrumbItem = { name: string; path: string };
 
-const eventLandingPaths = new Set(["/diciottesimi", "/compleanni", "/comunioni", "/battesimi", "/feste-private", "/lauree"]);
+const eventLandingPaths = new Set(["/diciottesimi", "/compleanni", "/comunioni", "/battesimi", "/cerimonie", "/feste-private", "/lauree"]);
 const extraLabels: Record<string, string> = {
   "/come-raggiungerci": "Come raggiungerci",
   "/privacy-policy": "Privacy Policy",
@@ -26,7 +26,7 @@ export function getBreadcrumbTrail(path: string): BreadcrumbItem[] {
   return trail;
 }
 
-export const pageRoutes = ["/", "/location", "/eventi", "/diciottesimi", "/comunioni", "/battesimi", "/compleanni", "/feste-private", "/lauree", "/servizi", "/perche-scegliere-zak", "/guide", "/guide/come-scegliere-sala-diciottesimo-napoli", "/guide/quanto-costa-diciottesimo-napoli", "/guide/buffet-o-cena-servita-diciottesimo", "/guide/checklist-diciottesimo", "/guide/come-organizzare-comunione-napoli", "/guide/quanto-prima-prenotare-sala-diciottesimo", "/guide/allestimento-diciottesimo-napoli", "/gallery", "/contatti", "/come-raggiungerci", "/privacy-policy", "/cookie-policy"];
+export const pageRoutes = ["/", "/location", "/eventi", "/diciottesimi", "/comunioni", "/battesimi", "/compleanni", "/feste-private", "/lauree", "/cerimonie", "/servizi", "/perche-scegliere-zak", "/guide", "/guide/come-scegliere-sala-diciottesimo-napoli", "/guide/quanto-costa-diciottesimo-napoli", "/guide/buffet-o-cena-servita-diciottesimo", "/guide/checklist-diciottesimo", "/guide/come-organizzare-comunione-napoli", "/guide/quanto-prima-prenotare-sala-diciottesimo", "/guide/allestimento-diciottesimo-napoli", "/gallery", "/contatti", "/come-raggiungerci", "/privacy-policy", "/cookie-policy"];
 
 const pageImages: Record<string, string> = {
   "/": "/images/events/ingresso-abito-blu.webp",
@@ -38,6 +38,7 @@ const pageImages: Record<string, string> = {
   "/compleanni": "/images/events/xtgb3320.webp",
   "/feste-private": "/images/events/xtgb2648.webp",
   "/lauree": "/images/events/xtgb9908.webp",
+  "/cerimonie": "/images/events/xtgb5080.webp",
   "/servizi": "/images/events/xtgb5080.webp",
   "/perche-scegliere-zak": "/images/events/xtgb2618.webp",
   "/guide": "/images/events/xtgb3357.webp",
@@ -78,6 +79,7 @@ const routeMeta = {
   "/compleanni": pageMeta.compleanni,
   "/feste-private": pageMeta["feste-private"],
   "/lauree": pageMeta.lauree,
+  "/cerimonie": pageMeta.cerimonie,
   "/servizi": pageMeta.servizi,
   "/perche-scegliere-zak": pageMeta.percheZak,
   "/guide": pageMeta.guide,
@@ -228,6 +230,7 @@ export function getStructuredData(path: string, title: string) {
     "/battesimi": "Ricevimenti per battesimi",
     "/feste-private": "Location per feste private",
     "/lauree": "Location per feste di laurea",
+    "/cerimonie": "Ricevimenti per cerimonie, promesse e matrimoni",
   };
   const service = serviceNames[path] ? [{
     "@type": "Service",
