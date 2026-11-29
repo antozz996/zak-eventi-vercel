@@ -1,5 +1,12 @@
 export type Faq = { q: string; a: string };
 
+/** Come si prenota: non ci sono regole fisse su caparra, disdetta e minimo, si concordano nel preventivo (28/11/2026). */
+const bookingFaqs: Faq[] = [
+  { q: "Come si conferma la data?", a: "Dopo il sopralluogo gratuito ti mandiamo un preventivo scritto. La data resta riservata alla tua festa quando confermi il preventivo, con le modalità indicate lì." },
+  { q: "C'è un numero minimo di invitati?", a: "Non c'è un minimo fisso: lo valutiamo insieme in base alla formula, al giorno e all'orario. La sala accoglie fino a 150 ospiti." },
+  { q: "E se devo spostare o annullare la festa?", a: "Le condizioni per spostare o annullare l'evento le concordiamo e le scriviamo nel preventivo, prima che tu confermi: nessuna sorpresa dopo." },
+];
+
 /**
  * Domande frequenti mostrate nelle pagine (eventi, location, servizi). La stessa sorgente alimenta
  * il markup FAQPage, così testo visibile e dati strutturati restano allineati.
@@ -16,6 +23,7 @@ export const eventFaqs: Record<string, Faq[]> = {
     { q: "Il diciottesimo è in esclusiva?", a: "Sì, ZAK lavora solo con eventi che riservano la sala ai propri ospiti." },
     { q: "Quali servizi comprendono i pacchetti?", a: "I nostri pacchetti prevedono DJ, speaker, fotografo, allestimenti, proposta food & beverage e torta. Le inclusioni esatte sono riepilogate nel preventivo." },
     { q: "Come posso sapere se la data è disponibile?", a: "Puoi contattare ZAK tramite WhatsApp o dalla pagina contatti indicando data, numero indicativo di invitati e tipo di evento." },
+    ...bookingFaqs,
   ],
   "/comunioni": [
     { q: "Dove si trova la location?", a: "ZAK Eventi si trova in Via Napoli 270, Arzano (NA), nell'area nord di Napoli." },
@@ -23,6 +31,7 @@ export const eventFaqs: Record<string, Faq[]> = {
     { q: "Sono previsti menu bambini e animazione?", a: "Sì, sono disponibili menu bambini personalizzabili e la possibilità di aggiungere animazione." },
     { q: "La comunione può essere personalizzata?", a: "Sì. La direzione dell'allestimento e la formula vengono definite durante l'appuntamento in base alle esigenze della famiglia e alla disponibilità dei servizi." },
     { q: "Come richiedo informazioni?", a: "Puoi scrivere su WhatsApp indicando data indicativa, numero di invitati e le prime esigenze della giornata oppure prenotare un contatto dalla pagina dedicata." },
+    ...bookingFaqs,
   ],
   "/location": [
     { q: "Dove si trova la sala?", a: "ZAK Eventi è in Via Napoli 270, 80022 Arzano (NA), nell'area nord di Napoli." },
@@ -38,6 +47,7 @@ export const eventFaqs: Record<string, Faq[]> = {
     { q: "Posso personalizzare allestimento e momenti della festa?", a: "La personalizzazione viene valutata durante l'appuntamento e costruita in relazione all'evento e ai servizi disponibili." },
     { q: "La visita alla location è gratuita?", a: "Sì, puoi richiedere un sopralluogo gratuito e valutare gli spazi insieme al team." },
     { q: "Come richiedo una proposta?", a: "Puoi usare la pagina contatti o WhatsApp indicando tipo di evento, data indicativa e numero di invitati." },
+    ...bookingFaqs,
   ],
   "/compleanni": [
     { q: "Dove si trova ZAK Eventi?", a: "In Via Napoli 270, 80022 Arzano (NA), nell'area nord di Napoli." },
@@ -47,6 +57,7 @@ export const eventFaqs: Record<string, Faq[]> = {
     { q: "Posso aggiungere cocktail o bartender?", a: "Sì. Cocktail e bartender sono opzioni extra a pagamento, da definire nel preventivo." },
     { q: "Il sopralluogo è gratuito?", a: "Sì, puoi richiedere una visita gratuita per vedere gli spazi e discutere l’evento." },
     { q: "Come verifico data e disponibilità?", a: "Scrivi su WhatsApp indicando data, numero indicativo di invitati ed età o tipo di compleanno." },
+    ...bookingFaqs,
   ],
   "/feste-private": [
     { q: "Quali feste private posso proporre?", a: "Puoi raccontare l'occasione al team ZAK: la fattibilità e la formula vengono verificate durante l'appuntamento." },
