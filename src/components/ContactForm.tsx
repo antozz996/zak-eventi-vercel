@@ -33,7 +33,7 @@ export function ContactForm() {
     const eventDate = rawDate
       ? new Intl.DateTimeFormat("it-IT").format(new Date(`${rawDate}T00:00:00`))
       : "";
-    const whatsappMessage = getContactWhatsAppMessage({
+    const request = {
       name: String(data.get("name") ?? "").trim(),
       phone: String(data.get("phone") ?? "").trim(),
       email,
@@ -42,7 +42,8 @@ export function ContactForm() {
       guests: String(data.get("guests") ?? "").trim(),
       message: String(data.get("message") ?? "").trim(),
       source: getCampaignSource(),
-    });
+    };
+    const whatsappMessage = getContactWhatsAppMessage(request);
     const whatsappLink = getWhatsAppLink(whatsappMessage);
 
     if (!whatsappLink) {
@@ -56,6 +57,15 @@ export function ContactForm() {
     trackMetaContact("form_whatsapp");
     trackMetaLead(eventSlug || "non_indicato");
     setNotice("Richiesta pronta: conferma l’invio su WhatsApp. Ti rispondiamo negli orari di apertura.");
+    // Copia di riserva via email (attiva solo se formEndpoint è configurato): keepalive la completa anche dopo il cambio pagina.
+    if (siteConfig.formEndpoint) {
+      fetch(siteConfig.formEndpoint, {
+        method: "POST",
+        keepalive: true,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...request, website: String(data.get("website") ?? "") }),
+      }).catch(() => undefined);
+    }
     window.location.assign(whatsappLink);
   };
 
@@ -101,7 +111,18 @@ export function ContactForm() {
         <label htmlFor="message">Raccontaci il tuo evento</label>
         <textarea id="message" name="message" rows={5} maxLength={1500} />
       </div>
-      <p className="form-caption">I dati vengono inseriti nel messaggio WhatsApp e non salvati dal modulo sul sito. <Link to="/privacy-policy">Informazioni sulla privacy</Link>.</p>
+      {siteConfig.formEndpoint && (
+        <div className="sr-only" aria-hidden="true">
+          <label htmlFor="website">Non compilare questo campo</label>
+          <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+        </div>
+      )}
+      <p className="form-caption">
+        {siteConfig.formEndpoint
+          ? "I dati vengono inseriti nel messaggio WhatsApp e una copia arriva via email a ZAK Eventi, così la richiesta non si perde."
+          : "I dati vengono inseriti nel messaggio WhatsApp e non salvati dal modulo sul sito."}{" "}
+        <Link to="/privacy-policy">Informazioni sulla privacy</Link>.
+      </p>
       <button className="button button--gold" type="submit">
         <MessageCircle aria-hidden="true" size={18} />
         Continua su WhatsApp

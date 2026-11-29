@@ -53,7 +53,10 @@ export function Footer() {
       <div className="container site-footer__bottom">
         <div>
           <p>© {new Date().getFullYear()} ZAK Eventi.</p>
-          <p>{siteConfig.legal.companyName} · P.IVA {siteConfig.legal.vatNumber} · {siteConfig.legal.registeredOffice}</p>
+          <p>
+            {siteConfig.legal.companyName} · {siteConfig.legal.registeredOffice} · P.IVA {siteConfig.legal.vatNumber} ·
+            REA {siteConfig.legal.rea} · Capitale sociale {siteConfig.legal.shareCapital}
+          </p>
         </div>
         <div>
           <Link to="/privacy-policy">Privacy Policy</Link>
